@@ -1,0 +1,86 @@
+{
+  "_comment": "KIMS TariffAI — Application Configuration",
+  "_version": "1.0.0",
+
+  "app": {
+    "name": "KIMS TariffAI",
+    "subtitle": "Hospital Billing Intelligence",
+    "tagline": "Billing Intelligence · 30 Units",
+    "hospital": "TR-KIMS Hospital",
+    "units_count": 30,
+    "country": "India"
+  },
+
+  "default_user": {
+    "name": "GM - Hari Kumar",
+    "id": "KIMS-GM-001",
+    "role": "General Manager · All Units",
+    "unit": "All Units"
+  },
+
+  "ai": {
+    "default_model": "gemini-1.5-flash",
+    "models": [
+      { "id": "gemini-1.5-flash", "label": "Gemini 1.5 Flash", "short": "Flash", "tier": "FREE · Fast",   "dot": "#0ea572" },
+      { "id": "gemini-1.5-pro",   "label": "Gemini 1.5 Pro",   "short": "Pro",   "tier": "FREE · Smart",  "dot": "#1a56db" },
+      { "id": "gemini-2.0-flash", "label": "Gemini 2.0 Flash", "short": "2.0",   "tier": "FREE · Latest", "dot": "#7c3aed" }
+    ],
+    "temperature": 0.4,
+    "max_tokens": 2048,
+    "context_window": 8
+  },
+
+  "tariff": {
+    "local_folder": "TARIFF/",
+    "supported_formats": ["xlsx", "xls", "csv"],
+    "demo_files": [
+      { "name": "KIMS_Bangalore_Tariff_2025.csv",  "size": "124 KB", "type": "csv",  "unit": "Bangalore",  "color": "#1a56db" },
+      { "name": "KIMS_Hyderabad_Tariff_2025.csv",  "size": "118 KB", "type": "csv",  "unit": "Hyderabad",  "color": "#0891b2" },
+      { "name": "KIMS_Chennai_Tariff_2025.csv",    "size": "98 KB",  "type": "csv",  "unit": "Chennai",    "color": "#7c3aed" },
+      { "name": "KIMS_Vizag_Tariff_2025.csv",      "size": "87 KB",  "type": "csv",  "unit": "Vizag",      "color": "#0ea572" },
+      { "name": "CGHS_Rates_2024_25.csv",           "size": "312 KB", "type": "csv",  "unit": "CGHS Ref",   "color": "#f59e0b" },
+      { "name": "Insurance_Panel_Rates_Q2.csv",     "size": "67 KB",  "type": "csv",  "unit": "Insurance",  "color": "#e11d48" }
+    ]
+  },
+
+  "sla_thresholds": {
+    "cghs_deviation_warning":  25,
+    "cghs_deviation_critical": 50,
+    "revenue_opportunity_min": 50000
+  },
+
+  "quick_prompts": [
+    {
+      "icon": "💊",
+      "title": "Compare Tariffs",
+      "sub": "Side-by-side comparison of procedure prices across units",
+      "prompt": "Compare Cardiology package prices across all loaded tariff sheets and highlight differences"
+    },
+    {
+      "icon": "🔬",
+      "title": "Explain Procedure",
+      "sub": "Medical procedure details with pricing context and benchmarks",
+      "prompt": "Explain PTCA with stenting procedure in simple terms and analyze our pricing vs CGHS rates"
+    },
+    {
+      "icon": "📊",
+      "title": "Business Impact",
+      "sub": "Revenue delta, break-even, volume uplift projections",
+      "prompt": "What is the business impact if I reduce Ortho package prices by 10% across all units?"
+    },
+    {
+      "icon": "🎯",
+      "title": "Market Benchmark",
+      "sub": "Where we stand vs CGHS, insurance & competitors",
+      "prompt": "Identify procedures where our tariff is significantly above CGHS rates and suggest competitive adjustments"
+    }
+  ],
+
+  "history_samples": [
+    { "title": "Cardiology Package Comparison", "date": "Today",      "meta": "Blr vs Hyd · 15 procedures", "icon": "💊", "color": "blue"   },
+    { "title": "CGHS Rate Analysis Q2",          "date": "Yesterday", "meta": "8 files · 45 above limit",    "icon": "📋", "color": "green"  },
+    { "title": "Ortho Bundle Price Revision",     "date": "20 Jun",   "meta": "Impact: ₹2.4Cr",              "icon": "🦴", "color": "amber"  },
+    { "title": "Insurance Panel Negotiation",     "date": "19 Jun",   "meta": "Star, Max Bupa, HDFC",        "icon": "🛡️", "color": "purple" },
+    { "title": "Tier-2 City Pricing Study",       "date": "18 Jun",   "meta": "12 units across India",       "icon": "🏙️", "color": "teal"   }
+  ]
+}

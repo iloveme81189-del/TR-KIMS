@@ -1,0 +1,36 @@
+procedure_code,procedure_name,department,category,cghs_rate,icd10_code,package_type
+CARD-001,PTCA Single Vessel with DES Stent,Cardiology,Intervention,140000,I25.10,Package
+CARD-002,PTCA Double Vessel with DES Stent,Cardiology,Intervention,200000,I25.10,Package
+CARD-003,Coronary Angiography (Diagnostic),Cardiology,Diagnostic,16000,I25.10,Procedure
+CARD-004,2D Echo with Doppler,Cardiology,Diagnostic,1500,I50.9,Test
+CARD-005,TMT (Treadmill Test),Cardiology,Diagnostic,1200,I20.9,Test
+CARD-006,Holter Monitoring 24hr,Cardiology,Diagnostic,2800,I49.9,Test
+CARD-007,Pacemaker Implantation (Single Chamber),Cardiology,Intervention,280000,I49.5,Package
+CARD-008,Cardiac Surgery CABG,Cardiology,Surgery,380000,I25.1,Package
+ORTHO-001,Total Knee Replacement (TKR),Orthopaedics,Surgery,180000,M17.1,Package
+ORTHO-002,Total Hip Replacement (THR),Orthopaedics,Surgery,200000,M16.1,Package
+ORTHO-003,Arthroscopy Knee,Orthopaedics,Surgery,65000,M23.6,Package
+ORTHO-004,Spine Surgery (Discectomy),Orthopaedics,Surgery,130000,M51.1,Package
+ORTHO-005,Fracture Fixation (ORIF),Orthopaedics,Surgery,55000,S72.0,Package
+ORTHO-006,Physiotherapy Session,Orthopaedics,Rehab,500,Z50.1,Per Session
+NEURO-001,Craniotomy,Neurosurgery,Surgery,420000,G35,Package
+NEURO-002,VP Shunt,Neurosurgery,Surgery,210000,G91.1,Package
+NEURO-003,MRI Brain with Contrast,Radiology,Diagnostic,5500,G35,Test
+NEURO-004,CT Scan Brain,Radiology,Diagnostic,2200,G35,Test
+NEURO-005,EEG,Neurology,Diagnostic,1800,G40.9,Test
+GASTRO-001,Laparoscopic Cholecystectomy,General Surgery,Surgery,55000,K80.2,Package
+GASTRO-002,Upper GI Endoscopy,Gastroenterology,Diagnostic,2800,K92.1,Procedure
+GASTRO-003,Colonoscopy,Gastroenterology,Diagnostic,3500,K57.3,Procedure
+GASTRO-004,ERCP with Stenting,Gastroenterology,Intervention,60000,K83.1,Package
+ONCO-001,Chemotherapy Cycle (per cycle),Oncology,Treatment,32000,C34.9,Per Cycle
+ONCO-002,Radiation Therapy (per session),Oncology,Treatment,5500,C34.9,Per Session
+ONCO-003,Bone Marrow Biopsy,Oncology,Diagnostic,6000,C91.0,Procedure
+ICU-001,ICU Per Day (Level 3),Critical Care,Facility,12000,Z51.8,Per Day
+ICU-002,HDU Per Day,Critical Care,Facility,8500,Z51.8,Per Day
+OT-001,Operation Theatre (Major),Surgery,Facility,18000,Z51.8,Per Use
+OT-002,Operation Theatre (Minor),Surgery,Facility,8000,Z51.8,Per Use
+LAB-001,CBC (Complete Blood Count),Laboratory,Test,280,Z00.0,Test
+LAB-002,LFT (Liver Function Test),Laboratory,Test,550,K71.9,Test
+LAB-003,RFT (Renal Function Test),Laboratory,Test,500,N18.9,Test
+LAB-004,HbA1c,Laboratory,Test,450,E11.9,Test
+LAB-005,Lipid Profile,Laboratory,Test,600,E78.5,Test

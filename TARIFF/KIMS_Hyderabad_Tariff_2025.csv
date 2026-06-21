@@ -1,0 +1,36 @@
+procedure_code,procedure_name,department,category,hyderabad_rate,cghs_rate,priority,icd10_code,package_type
+CARD-001,PTCA Single Vessel with DES Stent,Cardiology,Intervention,172000,140000,HIGH,I25.10,Package
+CARD-002,PTCA Double Vessel with DES Stent,Cardiology,Intervention,242000,200000,HIGH,I25.10,Package
+CARD-003,Coronary Angiography (Diagnostic),Cardiology,Diagnostic,20000,16000,MEDIUM,I25.10,Procedure
+CARD-004,2D Echo with Doppler,Cardiology,Diagnostic,2000,1500,LOW,I50.9,Test
+CARD-005,TMT (Treadmill Test),Cardiology,Diagnostic,1600,1200,LOW,I20.9,Test
+CARD-006,Holter Monitoring 24hr,Cardiology,Diagnostic,3200,2800,LOW,I49.9,Test
+CARD-007,Pacemaker Implantation (Single Chamber),Cardiology,Intervention,330000,280000,HIGH,I49.5,Package
+CARD-008,Cardiac Surgery CABG,Cardiology,Surgery,420000,380000,HIGH,I25.1,Package
+ORTHO-001,Total Knee Replacement (TKR),Orthopaedics,Surgery,265000,180000,HIGH,M17.1,Package
+ORTHO-002,Total Hip Replacement (THR),Orthopaedics,Surgery,290000,200000,HIGH,M16.1,Package
+ORTHO-003,Arthroscopy Knee,Orthopaedics,Surgery,88000,65000,MEDIUM,M23.6,Package
+ORTHO-004,Spine Surgery (Discectomy),Orthopaedics,Surgery,172000,130000,HIGH,M51.1,Package
+ORTHO-005,Fracture Fixation (ORIF),Orthopaedics,Surgery,70000,55000,MEDIUM,S72.0,Package
+ORTHO-006,Physiotherapy Session,Orthopaedics,Rehab,750,500,LOW,Z50.1,Per Session
+NEURO-001,Craniotomy,Neurosurgery,Surgery,510000,420000,HIGH,G35,Package
+NEURO-002,VP Shunt,Neurosurgery,Surgery,260000,210000,HIGH,G91.1,Package
+NEURO-003,MRI Brain with Contrast,Radiology,Diagnostic,7800,5500,MEDIUM,G35,Test
+NEURO-004,CT Scan Brain,Radiology,Diagnostic,3200,2200,MEDIUM,G35,Test
+NEURO-005,EEG,Neurology,Diagnostic,2200,1800,LOW,G40.9,Test
+GASTRO-001,Laparoscopic Cholecystectomy,General Surgery,Surgery,88000,55000,HIGH,K80.2,Package
+GASTRO-002,Upper GI Endoscopy,Gastroenterology,Diagnostic,4000,2800,MEDIUM,K92.1,Procedure
+GASTRO-003,Colonoscopy,Gastroenterology,Diagnostic,5500,3500,MEDIUM,K57.3,Procedure
+GASTRO-004,ERCP with Stenting,Gastroenterology,Intervention,80000,60000,HIGH,K83.1,Package
+ONCO-001,Chemotherapy Cycle (per cycle),Oncology,Treatment,42000,32000,HIGH,C34.9,Per Cycle
+ONCO-002,Radiation Therapy (per session),Oncology,Treatment,7500,5500,HIGH,C34.9,Per Session
+ONCO-003,Bone Marrow Biopsy,Oncology,Diagnostic,7800,6000,MEDIUM,C91.0,Procedure
+ICU-001,ICU Per Day (Level 3),Critical Care,Facility,16500,12000,HIGH,Z51.8,Per Day
+ICU-002,HDU Per Day,Critical Care,Facility,11000,8500,HIGH,Z51.8,Per Day
+OT-001,Operation Theatre (Major),Surgery,Facility,22000,18000,HIGH,Z51.8,Per Use
+OT-002,Operation Theatre (Minor),Surgery,Facility,11000,8000,MEDIUM,Z51.8,Per Use
+LAB-001,CBC (Complete Blood Count),Laboratory,Test,400,280,LOW,Z00.0,Test
+LAB-002,LFT (Liver Function Test),Laboratory,Test,720,550,LOW,K71.9,Test
+LAB-003,RFT (Renal Function Test),Laboratory,Test,680,500,LOW,N18.9,Test
+LAB-004,HbA1c,Laboratory,Test,600,450,LOW,E11.9,Test
+LAB-005,Lipid Profile,Laboratory,Test,820,600,LOW,E78.5,Test

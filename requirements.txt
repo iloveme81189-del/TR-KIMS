@@ -1,0 +1,61 @@
+# TR-KIMS AI Agent — Python Dependencies
+# All packages are FREE and open-source
+# Install: pip install -r requirements.txt
+# Quick ML setup: pip install scikit-learn matplotlib seaborn
+
+# ── Core ──────────────────────────────────────────────────────────────────────
+pandas>=2.0.0              # Data processing
+numpy>=1.24.0              # Statistical calculations
+openpyxl>=3.1.0            # Excel file reading/writing
+python-dotenv>=1.0.0       # .env file support
+schedule>=1.2.0            # Local cron-style scheduling
+
+# ── AI / LLM ─────────────────────────────────────────────────────────────────
+google-generativeai>=0.5.0  # Gemini 1.5 Flash (free tier — 1M tokens/day)
+
+# ── Backend Web Server ───────────────────────────────────────────────────────
+fastapi>=0.109.0            # High-performance API server
+uvicorn>=0.27.0             # ASGI web server for FastAPI
+
+# ── ML / Data Science (scikit-learn stack) ────────────────────────────────────
+scikit-learn>=1.4.0         # KMeans, IsolationForest, PCA, LinearRegression
+matplotlib>=3.8.0           # Chart generation for reports
+seaborn>=0.13.0             # Statistical visualizations (tariff heatmaps)
+
+# ── Advanced ML: Tabular Prediction (XGBoost / LightGBM) ─────────────────────
+xgboost>=2.0.0              # Elite performance on structured tariff datasets
+lightgbm>=4.3.0             # Fast gradient boosting — cost prediction, churn
+
+# ── Advanced ML: Time-Series Forecasting (Prophet / sktime) ──────────────────
+prophet>=1.1.5              # Demand forecasting with seasonality & holidays
+# sktime>=0.28.0            # Uncomment for extended time-series toolkit
+
+# ── Advanced ML: Explainability (SHAP / LIME) ────────────────────────────────
+shap>=0.45.0                # Explain any model prediction in plain language
+# lime>=0.2.0               # Uncomment for LIME local explanations
+
+# ── Data Orchestration: Speed (Polars) ───────────────────────────────────────
+polars>=0.20.0              # High-speed data engine for large tariffs
+pyarrow>=14.0.0             # Required for polars to pandas conversion
+
+
+# ── PDF Generation ────────────────────────────────────────────────────────────
+reportlab>=4.0.0           # Professional PDF creation (completely free)
+
+# ── Notifications ─────────────────────────────────────────────────────────────
+# Email uses built-in smtplib — no package needed
+# Telegram uses built-in urllib — no package needed
+
+# ── Optional: Google Drive / Sheets integration ──────────────────────────────
+# Uncomment when Google Drive connector (Phase 2 — coming soon) is enabled:
+# google-auth>=2.0.0
+# google-auth-oauthlib>=1.0.0
+# google-auth-httplib2>=0.1.0
+# google-api-python-client>=2.0.0
+# gspread>=6.0.0
+
+# ── Optional: MySQL/PostgreSQL ────────────────────────────────────────────────
+# Uncomment if using a SQL database:
+# sqlalchemy>=2.0.0
+# pymysql>=1.0.0
+# psycopg2-binary>=2.9.0

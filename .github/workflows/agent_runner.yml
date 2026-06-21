@@ -1,0 +1,78 @@
+# GitHub Actions — TR-KIMS AI Agent Automated Runner
+# Runs the TAT report agent daily at 6:00 AM UTC (free — 2000 min/month)
+# Set secrets at: GitHub repo → Settings → Secrets and variables → Actions
+
+name: TR-KIMS AI Agent — Daily TAT Report
+
+on:
+  schedule:
+    - cron: '0 6 * * *'    # Daily at 6:00 AM UTC
+  workflow_dispatch:        # Allow manual trigger from GitHub UI
+    inputs:
+      create_sample:
+        description: 'Create sample data for testing?'
+        required: false
+        default: 'false'
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 📦 Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: 🔑 Create .env from secrets
+        run: |
+          cat > .env << EOF
+          HOSPITAL_NAME=${{ secrets.HOSPITAL_NAME || 'TR-KIMS Hospital' }}
+          REPORT_TITLE=${{ secrets.REPORT_TITLE || 'DIS TAT Report' }}
+          GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
+          DATA_SOURCE_TYPE=${{ secrets.DATA_SOURCE_TYPE || 'excel' }}
+          DATA_FILE_PATH=${{ secrets.DATA_FILE_PATH || 'data/ehr_data.xlsx' }}
+          TAT_SLA_ROUTINE=${{ secrets.TAT_SLA_ROUTINE || '120' }}
+          TAT_SLA_URGENT=${{ secrets.TAT_SLA_URGENT || '60' }}
+          TAT_SLA_STAT=${{ secrets.TAT_SLA_STAT || '30' }}
+          EMAIL_ENABLED=${{ secrets.EMAIL_ENABLED || 'false' }}
+          EMAIL_SENDER=${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD=${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_RECIPIENTS=${{ secrets.EMAIL_RECIPIENTS || '[]' }}
+          TELEGRAM_ENABLED=${{ secrets.TELEGRAM_ENABLED || 'false' }}
+          TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_IDS=${{ secrets.TELEGRAM_CHAT_IDS || '[]' }}
+          GENERATE_PDF=true
+          GENERATE_HTML=true
+          EOF
+
+      - name: 📊 Create sample data (if requested)
+        if: ${{ github.event.inputs.create_sample == 'true' }}
+        run: python agent_runner.py --create-sample
+
+      - name: 🤖 Run AI Agent
+        run: python agent_runner.py
+
+      - name: 📤 Upload reports as artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tat-reports-${{ github.run_number }}
+          path: output/
+          retention-days: 30
+
+      - name: 🌐 Deploy dashboard to GitHub Pages
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          destination_dir: dashboard

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clausewise — Legal Ops</title>
+    <style>
+        :root {
+            --bg: #f7f3ff;
+            --bg-2: #efe8ff;
+            --ink: #1d1730;
+            --muted: #7b728e;
+            --soft: rgba(255, 255, 255, 0.68);
+            --glass: rgba(255, 255, 255, 0.54);
+            --line: rgba(83, 65, 128, 0.12);
+            --purple: #7c5cff;
+            --purple-2: #b69cff;
+            --rose: #ff7da8;
+            --mint: #69d7c0;
+            --amber: #ffc45c;
+            --shadow: 0 22px 48px rgba(75, 55, 130, 0.16);
+            --shadow-soft: 0 12px 30px rgba(75, 55, 130, 0.1);
+            --radius-xl: 28px;
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: var(--font);
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 4%, rgba(182, 156, 255, 0.52), transparent 30%),
+                radial-gradient(circle at 92% 18%, rgba(255, 125, 168, 0.24), transparent 34%),
+                linear-gradient(180deg, var(--bg), #fbfaff 55%, var(--bg-2));
+        }
+
+        body {
+            min-height: 100%;
+        }
+
+        .app {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 999px;
+            filter: blur(2px);
+            opacity: 0.86;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .orb.one {
+            width: 170px;
+            height: 170px;
+            background: rgba(124, 92, 255, 0.14);
+            top: 132px;
+            left: -78px;
+        }
+
+        .orb.two {
+            width: 220px;
+            height: 220px;
+            background: rgba(105, 215, 192, 0.12);
+            right: -118px;
+            bottom: 116px;
+        }
+
+        .status {
+            height: 48px;
+            padding: 14px 22px 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            color: rgba(29, 23, 48, 0.82);
+            flex: 0 0 auto;
+        }
+
+        .status-icons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .signal {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .signal span {
+            width: 3px;
+            border-radius: 2px;
+            background: rgba(29, 23, 48, 0.78);
+        }
+
+        .signal span:nth-child(1) {
+            height: 4px;
+        }
+
+        .signal span:nth-child(2) {
+            height: 6px;
+        }
+
+        .signal span:nth-child(3) {
+            height: 9px;
+        }
+
+        .signal span:nth-child(4) {
+            height: 11px;
+        }
+
+        .battery {
+            width: 24px;
+            height: 12px;
+            border: 1.7px solid rgba(29, 23, 48, 0.76);
+            border-radius: 4px;
+            position: relative;
+            padding: 2px;
+        }
+
+        .battery::after {
+            content: "";
+            position: absolute;
+            right: -4px;
+            top: 3px;
+            width: 2px;
+            height: 5px;
+            border-radius: 2px;
+            background: rgba(29, 23, 48, 0.72);
+        }
+
+        .battery i {
+            display: block;
+            width: 70%;
+            height: 100%;
+            border-radius: 2px;
+            background: rgba(29, 23, 48, 0.76);
+        }
+
+        .topbar {
+            padding: 4px 20px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 0 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 15px;
+            background:
+                linear-gradient(135deg, rgba(124, 92, 255, 0.95), rgba(255, 125, 168, 0.8));
+            box-shadow: 0 14px 28px rgba(124, 92, 255, 0.28);
+            display: grid;
+            place-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-mark::before {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            border-radius: 8px;
+            transform: rotate(18deg);
+        }
+
+        .brand-mark svg {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-kicker {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.1;
+            color: var(--muted);
+            font-weight: 650;
+        }
+
+        .brand-title {
+            margin: 2px 0 0;
+            font-size: 20px;
+            letter-spacing: -0.7px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 20px 104px;
+            scrollbar-width: none;
+        }
+
+        .content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hero {
+            margin-top: 4px;
+            padding: 22px;
+            border-radius: 32px;
+            background:
+                linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.38)),
+                linear-gradient(135deg, rgba(124, 92, 255, 0.1), rgba(255, 125, 168, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.76);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(26px) saturate(1.22);
+            -webkit-backdrop-filter: blur(26px) saturate(1.22);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: -46px;
+            top: -48px;
+            border-radius: 44px;
+            background: rgba(124, 92, 255, 0.1);
+            transform: rotate(28deg);
+        }
+
+        .hero-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(124, 92, 255, 0.1);
+            color: #6746e5;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: -0.1px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--mint);
+            box-shadow: 0 0 0 4px rgba(105, 215, 192, 0.18);
+        }
+
+        h1 {
+            margin: 15px 0 9px;
+            font-size: 34px;
+            line-height: 0.98;
+            letter-spacing: -1.5px;
+            font-weight: 850;
+            max-width: 245px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-copy {
+            margin: 0;
+            max-width: 272px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.45;
+            letter-spacing: -0.1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .risk-ring {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background:
+                conic-gradient(var(--purple) 0 78%, rgba(124, 92, 255, 0.13) 78% 100%);
+            display: grid;
+            place-items: center;
+            box-shadow: inset 0 0 0 1px rgba(124, 92, 255, 0.1);
+            flex: 0 0 auto;
+        }
+
+        .risk-ring span {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.86);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            font-weight: 850;
+            letter-spacing: -0.6px;
+            color: var(--ink);
+        }
+
+        .hero-actions {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            border: 0;
+            border-radius: 18px;
+            min-height: 48px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 780;
+            letter-spacing: -0.2px;
+        }
+
+        .primary-btn {
+            background: var(--ink);
+            color: white;
+            box-shadow: 0 14px 24px rgba(29, 23, 48, 0.22);
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.58);
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        .section-row {
+            margin: 24px 2px 12px;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+        }
+
+        .section-row h2 {
+            margin: 0;
+            font-size: 19px;
+            line-height: 1;
+            letter-spacing: -0.7px;
+            font-weight: 820;
+        }
+
+        .section-row a {
+            color: var(--purple);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 760;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .metric {
+            min-height: 116px;
+            padding: 16px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 12px 26px rgba(75, 55, 130, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric::before {
+            content: "";
+            position: absolute;
+            width: 54px;
+            height: 54px;
+            border-radius: 20px;
+            right: -18px;
+            top: -16px;
+            background: var(--tint);
+            transform: rotate(18deg);
+            opacity: 0.55;
+        }
+
+        .metric-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: var(--tint);
+            color: var(--color);
+            margin-bottom: 14px;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 25px;
+            line-height: 1;
+            letter-spacing: -1px;
+            font-weight: 850;
+        }
+
+        .metric span {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.25;
+            font-weight: 620;
+        }
+
+        .pipeline {
+            padding: 16px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .stage {
+            display: grid;
+            grid-template-columns: 38px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(83, 65, 128, 0.1);
+        }
+
+        .stage:first-child {
+            padding-top: 2px;
+        }
+
+        .stage:last-child {
+            border-bottom: 0;
+            padding-bottom: 2px;
+        }
+
+        .stage-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: var(--shade);
+            color: var(--accent);
+        }
+
+        .stage h3 {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.15;
+            letter-spacing: -0.35px;
+            font-weight: 780;
+        }
+
+        .stage p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.2;
+            font-weight: 560;
+        }
+
+        .pill {
+            padding: 7px 9px;
+            border-radius: 999px;
+            background: rgba(29, 23, 48, 0.055);
+            font-size: 12px;
+            font-weight: 780;
+            color: rgba(29, 23, 48, 0.72);
+            white-space: nowrap;
+        }
+
+        .case-card {
+            margin-top: 12px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: rgba(29, 23, 48, 0.92);
+            box-shadow: 0 18px 36px rgba(29, 23, 48, 0.2);
+            color: white;
+        }
+
+        .case-visual {
+            height: 118px;
+            position: relative;
+            background:
+                radial-gradient(circle at 25% 25%, rgba(255, 125, 168, 0.5), transparent 28%),
+                radial-gradient(circle at 82% 38%, rgba(105, 215, 192, 0.36), transparent 30%),
+                linear-gradient(135deg, #2b2144, #151021);
+            overflow: hidden;
+        }
+
+        .doc-stack {
+            position: absolute;
+            inset: 18px 18px auto auto;
+            width: 104px;
+            height: 72px;
+        }
+
+        .doc {
+            position: absolute;
+            width: 72px;
+            height: 88px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.84);
+            box-shadow: 0 14px 22px rgba(0, 0, 0, 0.18);
+            transform: rotate(var(--rot));
+            left: var(--left);
+            top: var(--top);
+        }
+
+        .doc::before,
+        .doc::after {
+            content: "";
+            position: absolute;
+            left: 13px;
+            right: 13px;
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(124, 92, 255, 0.25);
+        }
+
+        .doc::before {
+            top: 18px;
+        }
+
+        .doc::after {
+            top: 31px;
+            right: 25px;
+        }
+
+        .case-label {
+            position: absolute;
+            left: 18px;
+            bottom: 18px;
+            padding: 8px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 12px;
+            font-weight: 760;
+            letter-spacing: -0.1px;
+        }
+
+        .case-body {
+            padding: 18px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .case-body h3 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.55px;
+            line-height: 1.1;
+            font-weight: 820;
+        }
+
+        .case-body p {
+            margin: 7px 0 0;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .case-score {
+            width: 62px;
+            height: 62px;
+            border-radius: 21px;
+            background: rgba(255, 255, 255, 0.1);
+            display: grid;
+            place-items: center;
+            text-align: center;
+            flex: 0 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .case-score strong {
+            display: block;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .case-score span {
+            display: block;
+            margin-top: 3px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.58);
+            font-weight: 700;
+        }
+
+        .tabbar {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            height: 72px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.84);
+            box-shadow: 0 18px 42px rgba(75, 55, 130, 0.2);
+            backdrop-filter: blur(26px) saturate(1.35);
+            -webkit-backdrop-filter: blur(26px) saturate(1.35);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: center;
+            padding: 8px;
+            z-index: 10;
+        }
+
+        .tab {
+            height: 54px;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(29, 23, 48, 0.48);
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 720;
+            letter-spacing: -0.1px;
+        }
+
+        .tab svg {
+            width: 22px;
+            height: 22px;
+            stroke-width: 2;
+        }
+
+        .tab.active {
+            background: rgba(124, 92, 255, 0.12);
+            color: var(--purple);
+        }
+
+        @media (max-width: 360px) {
+            .content {
+                padding-inline: 16px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .hero {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+
+        <div class="status" aria-hidden="true">
+            <div>9:41</div>
+            <div class="status-icons">
+                <div class="signal"><span></span><span></span><span></span><span></span></div>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                    <path d="M2 4.7C5.7 1.5 10.3 1.5 14 4.7" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" />
+                    <path d="M4.7 7.4C6.7 5.8 9.3 5.8 11.3 7.4" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" />
+                    <path d="M7.4 10.1C7.8 9.8 8.2 9.8 8.6 10.1" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" />
+                </svg>
+                <div class="battery"><i></i></div>
+            </div>
+        </div>
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 7.5h10M7 12h8M7 16.5h5" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="brand-kicker">Legal workspace</p>
+                    <p class="brand-title">Clausewise</p>
+                </div>
+            </div>
+            <button class="icon-btn" aria-label="Notifications">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M18 9.8c0-3.3-2.2-5.8-6-5.8S6 6.5 6 9.8v2.7c0 1.1-.4 2.1-1.2 2.9l-.4.4h15.2l-.4-.4c-.8-.8-1.2-1.8-1.2-2.9V9.8Z"
+                        stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+                    <path d="M9.5 19a2.8 2.8 0 0 0 5 0" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" />
+                </svg>
+            </button>
+        </header>
+
+        <main class="content">
+            <section class="hero">
+                <div class="hero-head">
+                    <div>
+                        <span class="eyebrow"><span class="dot"></span> AI review active</span>
+                        <h1>Contract risk, distilled.</h1>
+                    </div>
+                    <div class="risk-ring"><span>78</span></div>
+                </div>
+                <p class="hero-copy">23 agreements scanned overnight. Three renewal clauses need counsel before Friday.
+                </p>
+                <div class="hero-actions">
+                    <button class="primary-btn">Review queue</button>
+                    <button class="secondary-btn">Ask counsel</button>
+                </div>
+            </section>
+
+            <div class="section-row">
+                <h2>Today’s signal</h2>
+                <a href="#">Details</a>
+            </div>
+
+            <section class="metric-grid">
+                <article class="metric" style="--tint: rgba(124, 92, 255, 0.12); --color: #7c5cff;">
+                    <div class="metric-icon">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3 4 7v5c0 5.1 3.4 8 8 9 4.6-1 8-3.9 8-9V7l-8-4Z" stroke="currentColor"
+                                stroke-width="2" stroke-linejoin="round" />
+                            <path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <strong>91%</strong>
+                    <span>Compliance coverage across active matters</span>
+                </article>
+
+                <article class="metric" style="--tint: rgba(255, 125, 168, 0.14); --color: #f25f96;">
+                    <div class="metric-icon">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 8v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            <path d="M21 12a9 9 0 1 1-3.2-6.9" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                            <path d="M21 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <strong>14h</strong>
+                    <span>Average approval time saved this week</span>
+                </article>
+            </section>
+
+            <div class="section-row">
+                <h2>Workflow</h2>
+                <a href="#">Manage</a>
+            </div>
+
+            <section class="pipeline">
+                <article class="stage" style="--shade: rgba(105, 215, 192, 0.14); --accent: #36b99f;">
+                    <div class="stage-badge">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 7h14M5 12h14M5 17h8" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Vendor DPAs</h3>
+                        <p>8 documents ready for signature</p>
+                    </div>
+                    <span class="pill">Low</span>
+                </article>
+
+                <article class="stage" style="--shade: rgba(255, 196, 92, 0.18); --accent: #dc8b12;">
+                    <div class="stage-badge">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 6v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            <path d="M12 17.5h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                            <path d="M10.2 3.9 2.8 17.1A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.9L13.8 3.9a2 2 0 0 0-3.6 0Z"
+                                stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Renewal exceptions</h3>
+                        <p>3 clauses exceed policy threshold</p>
+                    </div>
+                    <span class="pill">High</span>
+                </article>
+
+                <article class="stage" style="--shade: rgba(124, 92, 255, 0.12); --accent: #7c5cff;">
+                    <div class="stage-badge">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 12.5 11 15l5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path
+                                d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13Z"
+                                stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Board consents</h3>
+                        <p>Final packet generated at 8:12 AM</p>
+                    </div>
+                    <span class="pill">Done</span>
+                </article>
+            </section>
+
+            <div class="section-row">
+                <h2>Featured matter</h2>
+                <a href="#">Open</a>
+            </div>
+
+            <section class="case-card">
+                <div class="case-visual">
+                    <div class="case-label">NDA · Acme Robotics</div>
+                    <div class="doc-stack">
+                        <div class="doc" style="--rot: -12deg; --left: 0px; --top: 8px;"></div>
+                        <div class="doc" style="--rot: 7deg; --left: 24px; --top: 0px;"></div>
+                    </div>
+                </div>
+                <div class="case-body">
+                    <div>
+                        <h3>Mutual confidentiality review</h3>
+                        <p>AI suggests narrowing residual knowledge language and adding 24-month survival.</p>
+                    </div>
+                    <div class="case-score">
+                        <div>
+                            <strong>B+</strong>
+                            <span>GRADE</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="tabbar" aria-label="Main navigation">
+            <div class="tab active">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor"
+                        stroke-linejoin="round" />
+                </svg>
+                Home
+            </div>
+            <div class="tab">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3h9l3 3v15H6V3Z" stroke="currentColor" stroke-linejoin="round" />
+                    <path d="M15 3v4h4M9 12h6M9 16h4" stroke="currentColor" stroke-linecap="round" />
+                </svg>
+                Matters
+            </div>
+            <div class="tab">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 19c4-7 8-7 16-14" stroke="currentColor" stroke-linecap="round" />
+                    <path d="M5 7h6v6M13 17h6v-6" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Insights
+            </div>
+            <div class="tab">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 21a7.5 7.5 0 0 1 15 0" stroke="currentColor"
+                        stroke-linecap="round" />
+                </svg>
+                Team
+            </div>
+        </nav>
+    </div>
+</body>
+
+</html>

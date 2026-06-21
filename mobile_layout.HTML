@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse — Analytics</title>
+    <style>
+        :root {
+            --bg: #f6f5fb;
+            --ink: #1a1730;
+            --muted: #6b6880;
+            --accent: #6c5ce7;
+            --accent-soft: #ece9fc;
+            --card: #ffffff;
+            --border: #e7e4f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(120% 90% at 50% -10%, #efeafc 0%, var(--bg) 55%, #ffffff 100%);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 40px;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+        }
+
+        .logo .dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--accent), #a29bfe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo .dot svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 34px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 500;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .btn {
+            background: var(--ink);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 11px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform .15s, box-shadow .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(26, 23, 48, .18);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 0 0;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .badge .pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: blink 1.6s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .35
+            }
+        }
+
+        h1 {
+            font-size: clamp(48px, 6vw, 78px);
+            line-height: 1.02;
+            letter-spacing: -0.04em;
+            font-weight: 800;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .sub {
+            font-size: 19px;
+            color: var(--muted);
+            max-width: 540px;
+            margin: 26px auto 0;
+            line-height: 1.55;
+            font-weight: 400;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 36px;
+        }
+
+        .btn-lg {
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 13px;
+        }
+
+        .btn-ghost {
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            box-shadow: 0 8px 20px rgba(108, 92, 231, .10);
+        }
+
+        .trust {
+            margin-top: 22px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .preview {
+            margin: 56px auto 0;
+            max-width: 940px;
+            position: relative;
+        }
+
+        .dash {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 40px 90px -30px rgba(108, 92, 231, .35);
+            text-align: left;
+        }
+
+        .dash-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .dash-top span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #e7e4f2;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .stat .lbl {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .stat .num {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-top: 6px;
+        }
+
+        .stat .delta {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #18a558;
+            margin-top: 4px;
+        }
+
+        .chart {
+            grid-column: 1 / -1;
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            height: 120px;
+            margin-top: 14px;
+        }
+
+        .bars div {
+            flex: 1;
+            border-radius: 7px 7px 4px 4px;
+            background: linear-gradient(180deg, var(--accent), #a29bfe);
+        }
+
+        .float {
+            position: absolute;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            box-shadow: 0 20px 50px -15px rgba(26, 23, 48, .20);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .float-1 {
+            top: 40px;
+            left: -50px;
+        }
+
+        .float-2 {
+            bottom: 60px;
+            right: -40px;
+        }
+
+        .float small {
+            display: block;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 3px;
+            font-size: 12px;
+        }
+
+        .pills {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 70px 0 80px;
+        }
+
+        .pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill svg {
+            width: 15px;
+            height: 15px;
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+                    <path d="M4 14l5-5 4 4 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg></span>
+            Pulse
+        </div>
+        <div class="nav-links">
+            <a href="#">Product</a>
+            <a href="#">Pricing</a>
+            <a href="#">Docs</a>
+            <a href="#">Company</a>
+            <button class="btn">Start free</button>
+        </div>
+    </nav>
+
+    <div class="wrap">
+        <section class="hero">
+            <div class="badge"><span class="pulse"></span> Now with real-time insights</div>
+            <h1>Analytics that feel <em>effortless</em>.</h1>
+            <p class="sub">Pulse turns your raw product data into clear, beautiful dashboards — so your team can decide
+                faster and ship with confidence.</p>
+            <div class="cta-row">
+                <button class="btn btn-lg">Get started free</button>
+                <button class="btn btn-lg btn-ghost">Book a demo</button>
+            </div>
+            <p class="trust">No credit card required · Free for 14 days</p>
+
+            <div class="preview">
+                <div class="float float-1">+12.4%<small>Weekly growth</small></div>
+                <div class="float float-2">3,204<small>Active now</small></div>
+                <div class="dash">
+                    <div class="dash-top"><span></span><span></span><span></span></div>
+                    <div class="dash-grid">
+                        <div class="stat">
+                            <div class="lbl">Revenue</div>
+                            <div class="num">$48.2k</div>
+                            <div class="delta">▲ 8.1% vs last week</div>
+                        </div>
+                        <div class="stat">
+                            <div class="lbl">Sessions</div>
+                            <div class="num">21,540</div>
+                            <div class="delta">▲ 3.4% vs last week</div>
+                        </div>
+                        <div class="stat">
+                            <div class="lbl">Conversion</div>
+                            <div class="num">4.8%</div>
+                            <div class="delta">▲ 0.6% vs last week</div>
+                        </div>
+                        <div class="chart">
+                            <div class="lbl" style="font-size:12.5px;color:var(--muted);font-weight:500;">Engagement ·
+                                last 9 days</div>
+                            <div class="bars">
+                                <div style="height:45%"></div>
+                                <div style="height:62%"></div>
+                                <div style="height:50%"></div>
+                                <div style="height:78%"></div>
+                                <div style="height:66%"></div>
+                                <div style="height:88%"></div>
+                                <div style="height:72%"></div>
+                                <div style="height:95%"></div>
+                                <div style="height:83%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pills">
+                <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>Real-time data</div>
+                <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>No-code setup</div>
+                <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>SOC 2 compliant</div>
+                <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>Slack alerts</div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

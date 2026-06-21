@@ -1,0 +1,49 @@
+# TR-KIMS AI Agent — .gitignore
+# Protects secrets and excludes generated files from version control
+
+# ── Secrets ────────────────────────────────────────────────────────────────
+.env
+google_credentials.json
+*.pem
+*.key
+
+# ── Agent Output (regenerated on each run) ────────────────────────────────
+output/
+logs/
+agent_memory.db
+
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.Python
+env/
+venv/
+.venv/
+pip-wheel-metadata/
+
+# ── Data (may contain sensitive patient info) ──────────────────────────────
+data/*.xlsx
+data/*.csv
+data/*.db
+
+# ── IDE ────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Docker ────────────────────────────────────────────────────────────────
+.dockerignore
+
+# ── Tests ─────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
